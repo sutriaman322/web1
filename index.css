@@ -1,0 +1,183 @@
+/**
+ * @license
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+import React, { useState, useEffect } from 'react';
+import { motion, AnimatePresence } from 'motion/react';
+import { Heart, Share2, Moon, Star, Music, Volume2, VolumeX } from 'lucide-react';
+
+const KetupatIcon = ({ className }: { className?: string }) => (
+  <svg viewBox="0 0 100 100" className={className} fill="currentColor">
+    <path d="M50 5 L95 50 L50 95 L5 50 Z" />
+    <path d="M50 5 L50 95 M5 50 L95 50" stroke="white" strokeWidth="1" opacity="0.3" />
+    <path d="M27.5 27.5 L72.5 72.5 M27.5 72.5 L72.5 27.5" stroke="white" strokeWidth="1" opacity="0.3" />
+  </svg>
+);
+
+export default function App() {
+  const [isMuted, setIsMuted] = useState(true);
+  const [showMessage, setShowMessage] = useState(false);
+
+  useEffect(() => {
+    const timer = setTimeout(() => setShowMessage(true), 1000);
+    return () => clearTimeout(timer);
+  }, []);
+
+  const handleShare = () => {
+    if (navigator.share) {
+      navigator.share({
+        title: 'Ucapan Lebaran Keluarga Sutriaman',
+        text: 'Selamat Hari Raya Idul Fitri 1447 H. Mohon Maaf Lahir dan Batin dari Keluarga Sutriaman.',
+        url: window.location.href,
+      });
+    } else {
+      navigator.clipboard.writeText('Selamat Hari Raya Idul Fitri 1447 H. Mohon Maaf Lahir dan Batin dari Keluarga Sutriaman.');
+      alert('Ucapan berhasil disalin!');
+    }
+  };
+
+  return (
+    <div className="min-h-screen relative overflow-hidden flex flex-col items-center justify-center p-4 md:p-8">
+      {/* Background Elements */}
+      <div className="absolute inset-0 ketupat-pattern pointer-events-none" />
+      
+      <div className="absolute top-[-10%] right-[-10%] w-64 h-64 bg-emerald-100/30 rounded-full blur-3xl" />
+      <div className="absolute bottom-[-10%] left-[-10%] w-80 h-80 bg-yellow-100/30 rounded-full blur-3xl" />
+
+      {/* Floating Ketupats */}
+      <motion.div 
+        animate={{ y: [0, -20, 0], rotate: [0, 5, 0] }}
+        transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
+        className="absolute top-10 left-10 text-emerald-600/20 w-16 h-16 md:w-24 md:h-24"
+      >
+        <KetupatIcon />
+      </motion.div>
+      
+      <motion.div 
+        animate={{ y: [0, 20, 0], rotate: [0, -5, 0] }}
+        transition={{ duration: 7, repeat: Infinity, ease: "easeInOut", delay: 1 }}
+        className="absolute bottom-20 right-10 text-yellow-600/20 w-20 h-20 md:w-32 md:h-32"
+      >
+        <KetupatIcon />
+      </motion.div>
+
+      {/* Main Content */}
+      <main className="relative z-10 max-w-2xl w-full text-center space-y-8">
+        <motion.div
+          initial={{ opacity: 0, scale: 0.8 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 1, ease: "easeOut" }}
+          className="flex justify-center"
+        >
+          <div className="relative">
+            <motion.div
+              animate={{ rotate: 360 }}
+              transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
+              className="absolute inset-0 text-yellow-500/10"
+            >
+              <Star className="w-full h-full" />
+            </motion.div>
+            <div className="bg-white/40 backdrop-blur-sm p-6 rounded-full border border-white/50 shadow-xl">
+              <KetupatIcon className="w-24 h-24 md:w-32 md:h-32 text-emerald-600" />
+            </div>
+          </div>
+        </motion.div>
+
+        <div className="space-y-4">
+          <motion.h2
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.5 }}
+            className="font-serif italic text-xl md:text-2xl text-emerald-800"
+          >
+            Taqabbalallahu Minna Wa Minkum
+          </motion.h2>
+          
+          <motion.h1
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.7 }}
+            className="font-display text-5xl md:text-7xl font-bold text-emerald-900 leading-tight"
+          >
+            Selamat Hari Raya <br />
+            <span className="text-yellow-600">Idul Fitri</span>
+          </motion.h1>
+          
+          <motion.p
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 1.2 }}
+            className="text-lg md:text-xl text-emerald-700 font-medium tracking-widest uppercase"
+          >
+            1 Syawal 1447 H
+          </motion.p>
+        </div>
+
+        <AnimatePresence>
+          {showMessage && (
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              className="bg-white/60 backdrop-blur-md p-8 rounded-3xl border border-white/80 shadow-2xl space-y-6 relative overflow-hidden"
+            >
+              <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-emerald-500 via-yellow-500 to-emerald-500" />
+              
+              <p className="font-serif text-2xl md:text-3xl leading-relaxed text-emerald-900 italic">
+                "Di hari yang fitri ini, mari kita bersihkan hati, luruhkan benci, dan eratkan tali silaturahmi. Mohon maaf lahir dan batin atas segala khilaf dan salah."
+              </p>
+              
+              <div className="pt-4">
+                <p className="text-sm uppercase tracking-[0.3em] text-emerald-600 font-bold mb-1">Salam Hangat Dari</p>
+                <h3 className="font-display text-3xl md:text-4xl text-emerald-950 font-bold">Keluarga Sutriaman</h3>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 2 }}
+          className="flex flex-wrap justify-center gap-4 pt-8"
+        >
+          <button
+            onClick={handleShare}
+            className="flex items-center gap-2 bg-emerald-700 hover:bg-emerald-800 text-white px-8 py-4 rounded-full transition-all shadow-lg hover:shadow-emerald-200/50 group"
+          >
+            <Share2 className="w-5 h-5 group-hover:scale-110 transition-transform" />
+            <span className="font-semibold">Bagikan Ucapan</span>
+          </button>
+          
+          <button
+            onClick={() => setIsMuted(!isMuted)}
+            className="flex items-center gap-2 bg-white/80 hover:bg-white text-emerald-900 px-6 py-4 rounded-full transition-all shadow-md border border-emerald-100"
+          >
+            {isMuted ? <VolumeX className="w-5 h-5" /> : <Volume2 className="w-5 h-5" />}
+            <span className="font-semibold">{isMuted ? 'Nyalakan Musik' : 'Matikan Musik'}</span>
+          </button>
+        </motion.div>
+      </main>
+
+      {/* Decorative Footer */}
+      <footer className="mt-auto py-8 text-emerald-800/40 text-sm font-medium tracking-widest uppercase flex items-center gap-4">
+        <div className="h-px w-12 bg-emerald-800/20" />
+        <span>Sutriaman Family &copy; 2026</span>
+        <div className="h-px w-12 bg-emerald-800/20" />
+      </footer>
+
+      {/* Hidden Audio for Atmosphere (Optional) */}
+      {!isMuted && (
+        <iframe
+          width="0"
+          height="0"
+          src="https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1&mute=0"
+          title="Atmosphere"
+          frameBorder="0"
+          allow="autoplay"
+          className="hidden"
+        ></iframe>
+      )}
+    </div>
+  );
+}
